@@ -1,0 +1,16 @@
+{
+  "name": "thushara-offset",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-30",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "thushara_offset_db",
+      "database_id": "9416898d-8448-43d8-b999-5c951c087691"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}

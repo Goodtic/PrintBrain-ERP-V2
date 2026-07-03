@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PrintBrain ERP V2</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<div id="loginBox" class="login-card">
+  <h1>PrintBrain ERP V2</h1>
+  <p>Login</p>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="loginMsg"></p>
+  <small>Default: owner / 9999</small>
+</div>
+
+<div id="app" class="hide">
+  <header>
+    <div class="brand">Print<span>Brain</span> ERP</div>
+    <div class="profile">
+      <img id="userPhoto" src="https://ui-avatars.com/api/?name=Owner&background=ff7a00&color=fff">
+      <div>
+        <b id="welcome"></b>
+        <small>Administrator</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <button onclick="showPage('dashboardPage')">🏠 Dashboard</button>
+      <button onclick="showPage('customerPage')">👥 Customers</button>
+      <button onclick="showPage('usersPage')">👤 Users</button>
+      <button onclick="showPage('purchasePage')">🛒 Purchase</button>
+      <button onclick="openCalc()">🧮 BZone Calculator</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </aside>
+
+    <main>
+      <section id="dashboardPage" class="page">
+        <h2>Dashboard</h2>
+        <div id="dashCards" class="grid">Loading...</div>
+      </section>
+
+      <section id="customerPage" class="page hide">
+        <h2>Customer Master</h2>
+        <div class="card">
+          <input id="ccode" placeholder="Customer Code">
+          <input id="ccompany" placeholder="Company Name">
+          <input id="cperson" placeholder="Contact Person">
+          <input id="cmobile" placeholder="Mobile">
+          <input id="cwhatsapp" placeholder="WhatsApp">
+          <input id="cemail" placeholder="Email">
+          <input id="cgst" placeholder="GST / TRN">
+          <textarea id="caddress" placeholder="Address"></textarea>
+          <input id="ccredit" type="number" placeholder="Credit Limit">
+          <input id="cpayment" placeholder="Payment Terms">
+          <textarea id="cnotes" placeholder="Notes"></textarea>
+          <button onclick="saveCustomer()">Save Customer</button>
+        </div>
+        <div id="customerList"></div>
+      </section>
+
+      <section id="usersPage" class="page hide">
+        <h2>User Management</h2>
+        <div class="card">
+          <input id="uname" placeholder="Full Name">
+          <input id="uusername" placeholder="Username">
+          <input id="upassword" type="password" placeholder="Password">
+          <input id="umobile" placeholder="Mobile">
+          <select id="urole">
+            <option>Owner</option>
+            <option>Reception</option>
+            <option>Designer</option>
+            <option>Production</option>
+            <option>Accountant</option>
+            <option>Store</option>
+          </select>
+          <input id="upermissions" placeholder="Permissions comma separated">
+          <button onclick="saveUser()">Save User</button>
+        </div>
+        <div id="usersList"></div>
+      </section>
+    <section id="purchasePage" class="page hide">
+  <h2>Purchase Requests</h2>
+
+  <div class="card">
+    <input id="prJobNo" placeholder="Job No">
+    <input id="prMaterialName" placeholder="Material Name">
+    <input id="prRequiredQty" type="number" placeholder="Required Qty">
+    <input id="prAvailableQty" type="number" placeholder="Available Qty">
+    <input id="prShortageQty" type="number" placeholder="Shortage Qty">
+    <input id="prUnit" placeholder="Unit e.g. sheet">
+    <input id="prAssignedTo" placeholder="Assign To">
+    <textarea id="prNotes" placeholder="Notes"></textarea>
+    <button onclick="createPurchase()">Create Purchase Request</button>
+  </div>
+
+  <div id="purchaseList"></div>
+</section>
+    </main>
+  
+<div id="calcBox" class="calcBox hide">
+  <div class="calcHead">
+    <b>BZone Calculator</b>
+    <button onclick="closeCalc()">×</button>
+  </div>
+
+  <div id="calcDisplay" class="calcDisplay">0</div>
+
+  <div class="calcGrid">
+    <button onclick="calcClear()">C</button>
+    <button onclick="calcBack()">⌫</button>
+    <button onclick="calcPress('%')">%</button>
+    <button onclick="calcPress('/')">÷</button>
+
+    <button onclick="calcPress('7')">7</button>
+    <button onclick="calcPress('8')">8</button>
+    <button onclick="calcPress('9')">9</button>
+    <button onclick="calcPress('*')">×</button>
+
+    <button onclick="calcPress('4')">4</button>
+    <button onclick="calcPress('5')">5</button>
+    <button onclick="calcPress('6')">6</button>
+    <button onclick="calcPress('-')">−</button>
+
+    <button onclick="calcPress('1')">1</button>
+    <button onclick="calcPress('2')">2</button>
+    <button onclick="calcPress('3')">3</button>
+    <button onclick="calcPress('+')">+</button>
+
+    <button onclick="calcPress('0')">0</button>
+    <button onclick="calcPress('.')">.</button>
+    <button onclick="calcEqual()" class="eq">=</button>
+    <button onclick="useCalcResult()" class="use">Use Result</button>
+  </div>
+</div>
+</div>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

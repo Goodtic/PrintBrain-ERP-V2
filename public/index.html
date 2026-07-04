@@ -37,6 +37,7 @@
       <button onclick="showPage('customerPage')">👥 Customers</button>
       <button onclick="showPage('usersPage')">👤 Users</button>
       <button onclick="showPage('purchasePage')">🛒 Purchase</button>
+      <button onclick="showPage('jobPage')">📋 Job Orders</button>
       <button onclick="openCalc()">🧮 BZone Calculator</button>
       <button onclick="logout()">🚪 Logout</button>
     </aside>
@@ -103,7 +104,30 @@
 
   <div id="purchaseList"></div>
 </section>
-    </main>
+<section id="jobPage" class="page hide">
+  <h2>Job Order</h2>
+
+  <div class="card">
+    <input id="jobCustomer" placeholder="Customer Name">
+    <input id="jobQuotation" placeholder="Quotation No">
+    <input id="jobWorkType" placeholder="Work Type">
+    <textarea id="jobDetails" placeholder="Work Details"></textarea>
+
+    <select id="jobPriority">
+      <option>Normal</option>
+      <option>Urgent</option>
+      <option>VIP</option>
+    </select>
+
+    <input id="jobDelivery" type="date">
+    <textarea id="jobRemarks" placeholder="Remarks"></textarea>
+
+    <button onclick="createJobOrder()">Create Job Order</button>
+  </div>
+
+  <div id="jobList"></div>
+</section>    
+</main>
   
 <div id="calcBox" class="calcBox hide">
   <div class="calcHead">

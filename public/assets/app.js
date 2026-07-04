@@ -17,6 +17,7 @@ function showApp(){
   loadCustomers();
   loadUsers();
   loadPurchase();
+  loadJobs();
 }
 
 function showLogin(){
@@ -292,5 +293,47 @@ async function createPurchase(){
   if(d.ok){
     alert("Purchase Request Created: " + d.request_no);
     loadPurchase();
+  }
+}
+async function loadJobs(){
+  const r = await fetch("/api/jobs");
+  const d = await r.json();
+
+  jobList.innerHTML = "";
+
+  (d.jobs || []).forEach(j=>{
+    jobList.innerHTML +=
+      '<div class="card">' +
+      '<b>' + j.job_no + '</b><br>' +
+      'Customer: ' + (j.customer_name || "") + '<br>' +
+      'Work: ' + (j.work_type || "") + '<br>' +
+      'Priority: ' + (j.priority || "") + '<br>' +
+      'Delivery: ' + (j.delivery_date || "") + '<br>' +
+      'Status: <b>' + (j.status || "") + '</b>' +
+      '</div>';
+  });
+}
+
+async function createJobOrder(){
+  const r = await fetch("/api/job/create",{
+    method:"POST",
+    headers:{"content-type":"application/json"},
+    body:JSON.stringify({
+      customer_name:jobCustomer.value,
+      quotation_no:jobQuotation.value,
+      work_type:jobWorkType.value,
+      work_details:jobDetails.value,
+      priority:jobPriority.value,
+      delivery_date:jobDelivery.value,
+      remarks:jobRemarks.value,
+      created_by:CURRENT_USER?.name || ""
+    })
+  });
+
+  const d = await r.json();
+
+  if(d.ok){
+    alert("Job Order Created: " + d.job_no);
+    loadJobs();
   }
 }

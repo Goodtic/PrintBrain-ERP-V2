@@ -6,6 +6,10 @@ import {
   getPurchaseRequests,
   createPurchaseRequest
 } from "./api/purchase.js";
+import {
+  getJobs,
+  createJob
+} from "./api/job.js";
 
 export default {
   async fetch(request, env) {
@@ -44,6 +48,13 @@ export default {
 
 if (url.pathname === "/api/purchase/create" && request.method === "POST") {
   return createPurchaseRequest(request, env);
+}
+if (url.pathname === "/api/jobs") {
+  return getJobs(env);
+}
+
+if (url.pathname === "/api/job/create" && request.method === "POST") {
+  return createJob(request, env);
 }
 
     return env.ASSETS.fetch(request);

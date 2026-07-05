@@ -26,6 +26,7 @@ export async function createPurchaseRequest(request, env){
     INSERT INTO purchase_requests(
       request_no,
       job_no,
+      purchase_purpose,
       material_type,
       material_id,
       material_name,
@@ -41,23 +42,24 @@ export async function createPurchaseRequest(request, env){
       notes,
       created_at
     )
-    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,datetime('now','localtime'))
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,datetime('now','localtime'))
   `).bind(
     request_no,
-    b.job_no,
-    b.material_type,
-    b.material_id,
+    b.job_no || "",
+    b.purchase_purpose || "Job",
+    b.material_type || "Paper",
+    b.material_id || 0,
     b.material_name,
-    b.required_qty,
-    b.available_qty,
-    b.shortage_qty,
+    b.required_qty || 0,
+    b.available_qty || 0,
+    b.shortage_qty || 0,
     b.unit || "sheet",
-    b.supplier_name,
+    b.supplier_name || "",
     b.priority || "Normal",
     "Pending",
-    b.requested_by,
-    b.assigned_to,
-    b.notes
+    b.requested_by || "",
+    b.assigned_to || "",
+    b.notes || ""
   ).run();
 
   await env.DB.prepare(`
@@ -74,7 +76,7 @@ export async function createPurchaseRequest(request, env){
     next,
     "Accountant/Supervisor/Purchase",
     b.assigned_to || "",
-    "Purchase needed: " + b.material_name + " shortage " + b.shortage_qty + " " + (b.unit || "sheet"),
+    "Purchase needed: " + b.material_name + " | Purpose: " + (b.purchase_purpose || "Job") + " | Qty: " + (b.shortage_qty || b.required_qty || 0) + " " + (b.unit || "sheet"),
     "Unread"
   ).run();
 

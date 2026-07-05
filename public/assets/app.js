@@ -277,6 +277,7 @@ async function createPurchase(){
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
       job_no:prJobNo.value,
+      purchase_purpose: prPurpose.value,
       material_type:"Paper",
       material_name:prMaterialName.value,
       required_qty:prRequiredQty.value,
